@@ -1,0 +1,78 @@
+.admin-dashboard .legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  justify-content: center;
+  margin-top: 16px;
+}
+
+.legend-item {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  color: #666;
+}
+
+.legend-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+}
+
+.dept-list {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.dept-item {
+  padding-bottom: 16px;
+  border-bottom: 1px solid #f0f0f0;
+}
+
+.dept-header {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 12px;
+}
+
+.dept-name {
+  font-weight: 600;
+}
+
+.dept-count {
+  font-size: 13px;
+  color: #666;
+}
+
+.dept-stats {
+  display: flex;
+  gap: 24px;
+  margin-bottom: 12px;
+}
+
+.dept-stat .label {
+  font-size: 12px;
+  color: #666;
+  display: block;
+}
+
+.dept-stat .value {
+  font-size: 18px;
+  font-weight: 600;
+}
+
+.dept-bar {
+  height: 6px;
+  background: #f0f0f0;
+  border-radius: 3px;
+  overflow: hidden;
+}
+
+.bar-fill {
+  height: 100%;
+  background: #e74c3c;
+  border-radius: 3px;
+  transition: width 0.3s;
+}

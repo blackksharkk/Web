@@ -1,0 +1,66 @@
+# GCT AI Academic Intelligence System
+# Docker Compose Configuration for Local Deployment
+
+version: '3.8'
+
+services:
+  # MongoDB Database
+  mongodb:
+    image: mongo:7.0
+    container_name: gct_mongodb
+    restart: unless-stopped
+    environment:
+      - MONGO_INITDB_DATABASE=gct_academic_system
+    volumes:
+      - mongodb_data:/data/db
+    ports:
+      - "27017:27017"
+    networks:
+      - gct_network
+    healthcheck:
+      test: echo 'db.runCommand("ping").ok' | mongosh localhost:27017/test --quiet
+      interval: 10s
+      timeout: 10s
+      retries: 5
+      start_period: 40s
+
+  # Backend API (FastAPI)
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: gct_backend
+    restart: unless-stopped
+    environment:
+      - MONGO_URL=mongodb://mongodb:27017
+      - DB_NAME=gct_academic_system
+    ports:
+      - "8001:8001"
+    depends_on:
+      mongodb:
+        condition: service_healthy
+    networks:
+      - gct_network
+
+  # Frontend (React/Vite)
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    container_name: gct_frontend
+    restart: unless-stopped
+    environment:
+      - VITE_API_URL=http://backend:8001
+    ports:
+      - "3000:3000"
+    depends_on:
+      - backend
+    networks:
+      - gct_network
+
+networks:
+  gct_network:
+    driver: bridge
+
+volumes:
+  mongodb_data:
